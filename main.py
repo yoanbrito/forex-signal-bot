@@ -4,13 +4,11 @@ import time
 print("Bot de Forex iniciado...")
 
 while True:
-    data = yf.download("EURUSD=X", period="1d", interval="5m")
-    precio = data['Close'].iloc[-1]
-    media = data['Close'].rolling(20).mean().iloc[-1]
-
+    data = yf.download("EURUSD=X", period="1d", interval="1m")
+    precio = float(data['Close'].iloc[-1, 0])
+    media = float(data['Close'].rolling(20).mean().iloc[-1, 0])
     if precio > media:
-        print(f"SEÑAL: COMPRA EUR/USD a {precio}")
+        print(f"SENAL: COMPRA EUR/USD a {precio}")
     else:
-        print(f"SEÑAL: VENTA EUR/USD a {precio}")
-
+        print(f"SENAL: VENTA EUR/USD a {precio}")
     time.sleep(300)
